@@ -1,0 +1,134 @@
+[
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js",
+      "effective-directive": "script-src-elem",
+      "violated-directive": "script-src-elem",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js",
+      "effective-directive": "script-src-elem",
+      "violated-directive": "script-src-elem",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "https://static.example.com/js/app.js",
+      "effective-directive": "script-src-elem",
+      "violated-directive": "script-src-elem",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "https://shop.example.com/assets/main.js",
+      "effective-directive": "script-src-elem",
+      "violated-directive": "script-src-elem",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "https://fonts.googleapis.com/css?family=Inter",
+      "effective-directive": "style-src-elem",
+      "violated-directive": "style-src-elem",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "https://fonts.gstatic.com/s/inter/font.woff2",
+      "effective-directive": "font-src",
+      "violated-directive": "font-src",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "https://images.example.net/products/42.webp",
+      "effective-directive": "img-src",
+      "violated-directive": "img-src",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "data",
+      "effective-directive": "img-src",
+      "violated-directive": "img-src",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "https://api.example.com/v1/cart",
+      "effective-directive": "connect-src",
+      "violated-directive": "connect-src",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "inline",
+      "effective-directive": "script-src-elem",
+      "violated-directive": "script-src-elem",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": "window.analytics = window.analytics || [];"
+    }
+  },
+  {
+    "csp-report": {
+      "document-uri": "https://shop.example.com/checkout",
+      "blocked-uri": "eval",
+      "effective-directive": "script-src",
+      "violated-directive": "script-src",
+      "original-policy": "default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; report-uri /csp-reports",
+      "disposition": "report",
+      "status-code": 200,
+      "script-sample": ""
+    }
+  }
+]

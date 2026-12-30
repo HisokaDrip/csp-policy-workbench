@@ -1,0 +1,11 @@
+default-src 'none';
+script-src 'nonce-Tm9uY2VFeGFtcGxlMTIzNDU2Nzg5MA==' 'strict-dynamic' https:;
+style-src 'self';
+img-src 'self' https://images.example.net;
+font-src 'self';
+connect-src 'self' https://api.example.com;
+object-src 'none';
+base-uri 'none';
+frame-ancestors 'none';
+form-action 'self';
+report-to csp-endpoint

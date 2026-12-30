@@ -1,0 +1,58 @@
+[
+  {
+    "type": "csp-violation",
+    "age": 0,
+    "url": "https://shop.example.com/",
+    "body": {
+      "documentURL": "https://shop.example.com/",
+      "blockedURL": "https://www.youtube-nocookie.com/embed/demo",
+      "effectiveDirective": "frame-src",
+      "originalPolicy": "default-src 'self'; report-to csp-endpoint",
+      "disposition": "report",
+      "statusCode": 200,
+      "sample": ""
+    }
+  },
+  {
+    "type": "csp-violation",
+    "age": 0,
+    "url": "https://shop.example.com/",
+    "body": {
+      "documentURL": "https://shop.example.com/",
+      "blockedURL": "wss://realtime.example.com/socket",
+      "effectiveDirective": "connect-src",
+      "originalPolicy": "default-src 'self'; report-to csp-endpoint",
+      "disposition": "report",
+      "statusCode": 200,
+      "sample": ""
+    }
+  },
+  {
+    "type": "csp-violation",
+    "age": 0,
+    "url": "https://shop.example.com/",
+    "body": {
+      "documentURL": "https://shop.example.com/",
+      "blockedURL": "https://images.example.net/avatar.png",
+      "effectiveDirective": "img-src",
+      "originalPolicy": "default-src 'self'; report-to csp-endpoint",
+      "disposition": "report",
+      "statusCode": 200,
+      "sample": ""
+    }
+  },
+  {
+    "type": "csp-violation",
+    "age": 0,
+    "url": "https://shop.example.com/",
+    "body": {
+      "documentURL": "https://shop.example.com/",
+      "blockedURL": "https://static.example.com/app.js",
+      "effectiveDirective": "script-src-elem",
+      "originalPolicy": "default-src 'self'; report-to csp-endpoint",
+      "disposition": "report",
+      "statusCode": 200,
+      "sample": ""
+    }
+  }
+]
