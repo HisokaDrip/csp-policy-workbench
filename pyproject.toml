@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csp-policy-workbench"
+version = "0.1.0"
+description = "Offline Content-Security-Policy parser, linter, and evaluation workbench"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "HisokaDrip" }]
+dependencies = []
+
+[project.scripts]
+csp-workbench = "csp_policy_workbench.cli:main"
+
+[tool.setuptools]
+packages = ["csp_policy_workbench"]
+
+[tool.setuptools.package-data]
+csp_policy_workbench = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
