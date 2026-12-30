@@ -1,6 +1,6 @@
 import difflib
 
-from .parser import SOURCE_DIRECTIVES, parse, parse_source
+from .parser import SOURCE_DIRECTIVES, has_keyword, parse, parse_source
 
 
 def compare(before, after):
@@ -30,8 +30,11 @@ def compare(before, after):
             if status == "removed" and name in SOURCE_DIRECTIVES:
                 notes.append("Removing this directive may expose fallback behavior or remove the restriction.")
             if name in SOURCE_DIRECTIVES:
+                strict_script = name in ("script-src", "script-src-elem", "script-src-attr") and has_keyword(new_list, "strict-dynamic")
                 for v in added:
                     s = parse_source(v)
+                    if strict_script and (v == "*" or s.kind in ("scheme", "host")):
+                        continue
                     if v.lower() in ("'unsafe-inline'", "'unsafe-eval'", "*") or (
                         s.kind == "scheme" and s.scheme in ("http", "https", "data", "blob")
                     ):
