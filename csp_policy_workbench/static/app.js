@@ -356,18 +356,18 @@ async function generateSuggestion() {
   }
 
   const groups = clear($("report-groups"));
+  const rows = [];
   for (const group of result.groups) {
-    const section = el("div", "group");
-    section.append(el("div", "group-title",
-      group.directive + "  ·  " + group.count + " report" + (group.count === 1 ? "" : "s")));
-    section.append(table(["Blocked resource", "Count", "Suggested source"],
-      group.entries.map(e => [
+    for (const e of group.entries) {
+      rows.push([
+        cell(group.directive, "directive"),
         cell(e.blocked || "(empty)", "wrap"),
         cell(String(e.count)),
         cell(e.source ? tokens([e.source]) : el("span", "muted", "Not added — review manually")),
-      ])));
-    groups.append(section);
+      ]);
+    }
   }
+  groups.append(table(["Directive", "Blocked resource", "Count", "Suggested source"], rows));
   $("report-groups-panel").hidden = false;
 }
 

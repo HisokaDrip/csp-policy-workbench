@@ -116,7 +116,7 @@ textarea { display: block; resize: vertical; font-size: 12.5px; line-height: 1.7
 input, select { font-size: 13px; }
 select { cursor: pointer; }
 .policy-editor { min-height: 246px; }
-.diff-editor { height: 240px; min-height: 160px; }
+.diff-editor { height: 300px; min-height: 160px; }
 .reports-editor { height: 390px; }
 .editor-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 11.5px; }
 .policy-editor { color: #c9e7ed; }
@@ -262,3 +262,5 @@ footer { max-width: 1600px; margin: 15px auto 0; padding: 18px 36px 25px; displa
   .score-number { font-size: 22px; }
   td, th { padding: 10px; }
 }
+
+#directives th:last-child, #directives td:last-child { white-space: nowrap; }
