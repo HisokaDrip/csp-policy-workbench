@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSP Policy Workbench</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer><\/script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M18 2 32 9v10c0 8-6 13-14 16C10 32 4 27 4 19V9Z"/>
+        <path d="M11 18h4l3-6 3 12 3-6h2"/>
+      </svg>
+      <div>
+        <h1>CSP Policy Workbench</h1>
+        <p>Content security analysis</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Workbench views">
+      <button data-view="overview" class="tab active" aria-current="page">Overview</button>
+      <button data-view="check" class="tab">URL tester</button>
+      <button data-view="reports" class="tab">Violation reports</button>
+      <button data-view="diff" class="tab">Compare</button>
+    </nav>
+    <div class="local-status"><span class="dot"></span>Local session</div>
+  </header>
+
+  <main>
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section id="view-overview" class="view">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Policy inspection</div>
+          <h2>Review your content security policy</h2>
+        </div>
+        <div class="heading-note">All analysis stays on this machine.</div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-head">
+              <h3><span class="index">01</span>Policy editor</h3>
+              <div class="actions">
+                <button class="button ghost" data-load="legacy">Legacy example</button>
+                <button class="button ghost" data-load="strict">Strict example</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <label class="sr-only" for="policy">Content-Security-Policy</label>
+              <textarea id="policy" class="policy-editor" spellcheck="false"
+                placeholder="default-src 'self'; script-src 'self';"></textarea>
+              <div class="editor-foot">
+                <span>Separate multiple policies with commas or use individual response header lines.</span>
+                <div class="actions">
+                  <button id="format-policy" class="button small">Format</button>
+                  <button id="copy-policy" class="button small">Copy header</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3><span class="index">02</span>Directives</h3>
+              <span id="directive-count" class="muted"></span>
+            </div>
+            <div id="directives"></div>
+          </section>
+
+          <section class="panel">
+            <details id="fallback-details">
+              <summary>Effective directives and fallback</summary>
+              <div id="fallbacks"></div>
+            </details>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="panel score-panel">
+            <div class="score-main">
+              <div id="grade" class="grade">–</div>
+              <div>
+                <div class="eyebrow">Policy assessment</div>
+                <h2 id="score-title">Analyzing policy</h2>
+                <div class="score-track"><div id="score-bar"></div></div>
+              </div>
+              <div class="score-number"><span id="score">–</span><small>/ 100</small></div>
+            </div>
+            <div id="severity-counts" class="severity-counts"></div>
+            <div id="policy-scores" class="policy-scores" hidden></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3><span class="index">03</span>Findings</h3>
+              <label class="filter-label">
+                <span class="sr-only">Filter findings by severity</span>
+                <select id="severity-filter">
+                  <option value="all">All severities</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                  <option value="info">Info</option>
+                </select>
+              </label>
+            </div>
+            <div id="findings" class="findings"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-check" class="view" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Resource evaluation</div>
+          <h2>Would this resource load?</h2>
+        </div>
+        <div class="heading-note">Every enforced policy must allow the resource.</div>
+      </div>
+      <div class="check-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h3><span class="index">01</span>Policy under test</h3>
+            <button class="button small" data-view="overview">Edit policy</button>
+          </div>
+          <div class="panel-body">
+            <pre id="check-policy" class="code-block"></pre>
+          </div>
+        </section>
+
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-head"><h3><span class="index">02</span>Request</h3></div>
+            <form id="check-form" class="panel-body form-grid">
+              <label class="full">Resource URL
+                <input id="resource" spellcheck="false" autocomplete="off" placeholder="https://cdn.example.com/app.js">
+              </label>
+              <label>Resource type
+                <select id="resource-type"></select>
+              </label>
+              <label>Page origin
+                <input id="origin" spellcheck="false" value="https://example.com">
+              </label>
+              <div id="inline-fields" class="full">
+                <label>Inline content
+                  <textarea id="inline-content" rows="3" spellcheck="false"></textarea>
+                </label>
+              </div>
+              <label>Nonce <span class="optional">optional</span>
+                <input id="nonce" spellcheck="false" autocomplete="off" placeholder="Element nonce">
+              </label>
+              <label>Integrity <span class="optional">optional</span>
+                <input id="integrity" spellcheck="false" autocomplete="off" placeholder="sha256-...">
+              </label>
+              <div class="full checks">
+                <label class="checkbox"><input type="checkbox" id="inline"> Inline content</label>
+                <label class="checkbox"><input type="checkbox" id="dynamic"> Dynamically inserted script</label>
+                <label class="checkbox"><input type="checkbox" id="redirected"> After redirect</label>
+              </div>
+              <div class="full actions end"><button class="button primary" type="submit">Evaluate resource</button></div>
+            </form>
+          </section>
+          <section class="panel" id="check-result" aria-live="polite">
+            <div class="empty">Enter a resource and evaluate it.</div>
+          </section>
+        </div>
+      </div>
+      <section id="batch-panel" class="panel batch-panel" hidden>
+        <div class="panel-head"><h3>Additional checks</h3></div>
+        <div id="batch-results"></div>
+      </section>
+    </section>
+
+    <section id="view-reports" class="view" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Violation analysis</div>
+          <h2>Build a policy from violation reports</h2>
+        </div>
+        <div class="heading-note">Supports legacy csp-report and the Reporting API.</div>
+      </div>
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head">
+            <h3><span class="index">01</span>Report input</h3>
+            <div class="actions">
+              <button class="button ghost" id="load-legacy-reports">Legacy example</button>
+              <button class="button ghost" id="load-modern-reports">Reporting API example</button>
+            </div>
+          </div>
+          <div class="panel-body stack-sm">
+            <label class="sr-only" for="reports-input">Violation reports JSON</label>
+            <textarea id="reports-input" class="reports-editor" spellcheck="false"
+              placeholder='{"csp-report": { ... }}'></textarea>
+            <div class="file-row">
+              <label class="button upload">Upload JSON<input id="reports-file" type="file" accept=".json,.jsonl,.ndjson,application/json"></label>
+              <label class="inline-select">Generation
+                <select id="report-mode">
+                  <option value="observed">From reported resources only</option>
+                  <option value="merge">Clean and extend existing policy</option>
+                </select>
+              </label>
+            </div>
+            <label class="checkbox"><input type="checkbox" id="report-use-editor"> Use the policy in the editor instead of the original policy in the reports</label>
+            <div class="actions end"><button id="generate-report" class="button primary">Generate policy</button></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3><span class="index">02</span>Suggested policy</h3>
+            <span id="report-summary" class="muted"></span>
+          </div>
+          <div id="report-output" class="panel-body">
+            <div class="empty">Paste reports or load an example to generate a policy.</div>
+          </div>
+        </section>
+      </div>
+      <section class="panel wide-bottom" id="report-groups-panel" hidden>
+        <div class="panel-head"><h3><span class="index">03</span>Reports by directive</h3></div>
+        <div id="report-groups"></div>
+      </section>
+    </section>
+
+    <section id="view-diff" class="view" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">Change review</div>
+          <h2>Compare two policies</h2>
+        </div>
+        <div class="actions">
+          <button id="diff-current" class="button">Use editor as before</button>
+          <button id="diff-examples" class="button">Load examples</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head"><h3><span class="index">01</span>Before</h3><span id="diff-before-grade"></span></div>
+          <div class="panel-body">
+            <label class="sr-only" for="diff-before">Policy before changes</label>
+            <textarea id="diff-before" class="diff-editor" spellcheck="false"></textarea>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h3><span class="index">02</span>After</h3><span id="diff-after-grade"></span></div>
+          <div class="panel-body">
+            <label class="sr-only" for="diff-after">Policy after changes</label>
+            <textarea id="diff-after" class="diff-editor" spellcheck="false"></textarea>
+          </div>
+        </section>
+      </div>
+      <div class="diff-toolbar">
+        <div id="diff-summary" class="muted"></div>
+        <div class="actions">
+          <label class="checkbox"><input type="checkbox" id="diff-unchanged"> Show unchanged</label>
+          <button id="run-diff" class="button primary">Compare policies</button>
+        </div>
+      </div>
+      <section class="panel">
+        <div id="diff-results"></div>
+      </section>
+    </section>
+  </main>
+  <footer>csp-policy-workbench <span>Content Security Policy Level 3</span></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
