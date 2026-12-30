@@ -107,11 +107,13 @@ def lint_policy(policy, index=1):
             continue
         for v in values:
             s = parse_source(v)
-            if s.kind == "invalid":
-                bare = v.lower()
-                if f"'{bare}'" in KEYWORDS:
-                    fix = f"Use '{bare}' with single quotes."
-                elif name == "frame-ancestors":
+            bare = v.lower()
+            if f"'{bare}'" in KEYWORDS:
+                add("medium", "unquoted-keyword", name,
+                    f"{v} is missing single quotes, so browsers interpret it as a hostname.",
+                    f"Use '{bare}' with single quotes.", v)
+            elif s.kind == "invalid":
+                if name == "frame-ancestors":
                     fix = "Remove the invalid expression or replace it with an origin."
                 else:
                     fix = "Remove the invalid expression or correct its syntax."
